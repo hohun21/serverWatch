@@ -1,0 +1,29 @@
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Gradle
+.gradle/
+build/
+
+# Agent
+/serverwatch-agent/data/
+/serverwatch-agent/logs/
+
+# Frontend
+node_modules/
+dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local configuration
+application-local.properties
+application-local.yml
+
+# OS
+.DS_Store
+Thumbs.db

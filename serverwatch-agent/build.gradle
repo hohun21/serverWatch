@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.serverwatch.agent'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(JavaExec).configureEach {
+    jvmArgs '-Dfile.encoding=UTF-8',
+            '-Dstdout.encoding=UTF-8',
+            '-Dstderr.encoding=UTF-8'
+}
+
+dependencies {
+
+    // 시스템 정보 수집
+    implementation 'com.github.oshi:oshi-core:7.7.0'
+    // JSON 변환
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.20.1'
+    // Java 날짜 및 시간 타입 지원
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.20.1'
+    // 로그 구현체
+    implementation 'ch.qos.logback:logback-classic:1.5.21'
+    // 테스트
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+}
+
+
+test {
+    useJUnitPlatform()
+}
