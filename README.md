@@ -20,8 +20,8 @@
 - 🟢 BaseEntity 및 JPA Auditing
 - 🟢 Member 엔티티 및 Repository
 - 🟢 회원가입 API 및 테스트
-- 🔹 **공통 예외 처리 (현재 단계)**
-- ⚪ Spring Security + JWT 로그인
+- 🟢 공통 예외 처리 (현재 단계)
+- 🔹 **Spring Security + JWT 로그인**
 - ⚪ Access Token / Refresh Token 관리
 - ⚪ Agent 등록 및 인증
 - ⚪ 모니터링 데이터 수신 API

@@ -1,5 +1,6 @@
 package com.serverwatch.backend.global.security;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -11,8 +12,14 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
 
+    private final CustomAuthenticationEntryPoint
+                    customAuthenticationEntryPoint;
+
+    private final CustomAccessDeniedHandler
+                    customAccessDeniedHandler;
     @Bean
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
@@ -29,8 +36,18 @@ public class SecurityConfig {
                                 HttpMethod.POST,
                                 "/api/auth/signup"
                         )
-                        .permitAll().anyRequest().authenticated()
-                );
+                        .permitAll()
+                        .requestMatchers("/api/admin/**")
+                        .hasRole("ADMIN")
+                        .anyRequest().authenticated()
+                )
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(
+                                customAuthenticationEntryPoint
+                        )
+                        .accessDeniedHandler(
+                                customAccessDeniedHandler
+                        ));
         return http.build();
     }
 }

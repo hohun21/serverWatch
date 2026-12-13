@@ -4,6 +4,8 @@ import com.serverwatch.backend.domain.member.dto.MemberResponse;
 import com.serverwatch.backend.domain.member.dto.MemberSignupRequest;
 import com.serverwatch.backend.domain.member.entity.Member;
 import com.serverwatch.backend.domain.member.repository.MemberRepository;
+import com.serverwatch.backend.global.exception.BusinessException;
+import com.serverwatch.backend.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -27,13 +29,15 @@ public class MemberService {
                 .toLowerCase(Locale.ROOT);
 
         if(memberRepository.existsByEmail(email)){
-            throw new IllegalArgumentException("이미 가입된 이메일입니다.");
+            throw new BusinessException(
+                    ErrorCode.DUPLICATE_EMAIL
+            );
         }
 
         if(request.password()
                 .getBytes(StandardCharsets.UTF_8).length > 72){
-            throw new IllegalArgumentException(
-                    "비밀번호는 72바이트를 초과할 수 없습니다."
+            throw new BusinessException(
+                    ErrorCode.INVALID_PASSWORD_LENGTH
             );
         }
 
@@ -42,6 +46,7 @@ public class MemberService {
                 .password(passwordEncoder.encode(request.password()))
                 .name(request.name().trim())
                 .build();
+
         Member savedMember = memberRepository.save(member);
 
         return toResponse(savedMember);
